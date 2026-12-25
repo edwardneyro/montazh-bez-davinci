@@ -13,6 +13,10 @@ YELLOW, WHITE = (255, 217, 0), (255, 255, 255)
 ROOT = Path(__file__).resolve().parents[4]
 TMP = ROOT / "_временное"
 
+if sys.platform == "darwin":          # приложение Claude на Mac может не видеть программы Homebrew
+    os.environ["PATH"] = os.pathsep.join(["/opt/homebrew/opt/ffmpeg-full/bin", "/opt/homebrew/bin",
+                                          os.environ.get("PATH", "")])
+
 for _s in (sys.stdout, sys.stderr):
     if hasattr(_s, "reconfigure"):
         _s.reconfigure(encoding="utf-8")

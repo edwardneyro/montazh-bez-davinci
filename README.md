@@ -23,11 +23,30 @@
 
 4. Откройте папку репозитория в Claude на вкладке **Code**. Правила и скиллы подключатся сами.
 
+## Установка (Mac)
+
+> Версия для Mac новая, на настоящем Mac её ещё не проверяли. Если что-то не сработает, напишите в [Issues](https://github.com/edwardneyro/montazh-bez-davinci/issues).
+
+Нужен Mac с чипом Apple (M1 и новее) и macOS 14 или новее, лучше 15+. На Mac с Intel не работает.
+
+1. Установите [Claude](https://claude.ai/download) и [Homebrew](https://brew.sh).
+2. Скачайте репозиторий: **Code → Download ZIP**, распакуйте.
+3. Откройте программу «Терминал», напишите `cd` и пробел, перетащите в окно распакованную папку и нажмите Enter.
+4. Выполните:
+
+   ```bash
+   bash ustanovka_mac.sh
+   ```
+
+5. Откройте папку репозитория в Claude на вкладке **Code**.
+
+## Что скачивает установка
+
 Установка сама скачает с официальных источников то, чего нет на компьютере:
 
 | Что | Откуда |
 |---|---|
-| Python 3.12, FFmpeg, Node.js | winget |
+| Python 3.12, FFmpeg, Node.js | winget на Windows, Homebrew на Mac |
 | Пакеты Python из `requirements.txt` | PyPI, в папку `.venv` |
 | Модель распознавания речи medium, 1,5 ГБ | Hugging Face |
 | HyperFrames 0.8.174 | npm, в папку `node_modules` |
@@ -55,7 +74,7 @@
 
 ## Моушн-графика: HyperFrames
 
-Для сложной анимации (кинетический текст, графики, карты, логотипы) используется HyperFrames. Его ставит `ustanovka.ps1`, для рендера нужен [Google Chrome](https://www.google.com/chrome/).
+Для сложной анимации (кинетический текст, графики, карты, логотипы) используется HyperFrames. Его ставит установка, для рендера нужен [Google Chrome](https://www.google.com/chrome/).
 
 В `.claude/skills` лежат 28 скиллов [HyperFrames](https://github.com/heygen-com/hyperframes) (HeyGen, лицензия Apache 2.0, текст в `.claude/skills/HYPERFRAMES-LICENSE.txt`), скопированы без изменений. Главные: `hyperframes`, `motion-graphics`, `hyperframes-animation`, `music-to-video`, `embedded-captions`.
 

@@ -12,6 +12,16 @@ $py = '.venv\Scripts\python.exe'
 $s = '.claude\skills\montazh-reels\scripts'
 ```
 
+На Mac (bash, пути с прямым слэшем):
+
+```bash
+py=.venv/bin/python
+s=.claude/skills/montazh-reels/scripts
+$py $s/transcribe.py "Исходники/видео.mp4"
+```
+
+Остальные команды ниже даны для Windows. На Mac убрать `&` в начале и заменить `\` на `/`, параметры те же.
+
 ## До начала
 
 - Спросить сценарий или порядок фраз, если его нет в задаче. Порядок не угадывать.

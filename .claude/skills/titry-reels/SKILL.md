@@ -17,6 +17,8 @@ description: Крупные титры, хуки и заголовки для в
 .venv\Scripts\python.exe .claude\skills\titry-reels\scripts\title.py --line "КАК Я НАЧАЛ@0" --line "БИЗНЕС@0.5@yellow" --dur 2.4 --out "_временное\titr.mov"
 ```
 
+На Mac: `.venv/bin/python .claude/skills/titry-reels/scripts/title.py` с теми же параметрами и прямыми слэшами в путях.
+
 - Строка: `текст@секунда@yellow`. Время брать из `words.json`: строка появляется на своём слове.
 - Появляется только прозрачностью за 4 кадра. Масштаба, расфокуса и «попа» нет.
 - Центр по x = 540, ширина не больше 820 px. Высота меняется через `--y`, лицо не закрывать.

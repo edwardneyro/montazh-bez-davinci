@@ -11,6 +11,8 @@ description: Монтаж под музыку без монтажной прог
 .venv\Scripts\python.exe .claude\skills\ritm-spidramp\scripts\beats.py "Музыка\трек.mp3"
 ```
 
+На Mac: `.venv/bin/python .claude/skills/ritm-spidramp/scripts/beats.py "Музыка/трек.mp3"`.
+
 В `beats.json` лежат бочки, хлопки, их сила и громкость по секундам. По громкости найти интро, нарастание, дроп, брейк и концовку. Темп бывает определён вдвое больше или меньше, поэтому резать **по ударам**, а не по сетке BPM.
 
 ## 2. Отобрать планы
