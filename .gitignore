@@ -9,6 +9,11 @@
 *.mov
 *.wav
 *.mp3
+# звуки и примеры внутри скиллов нужны
+!/.claude/skills/**/*.mp4
+!/.claude/skills/**/*.mov
+!/.claude/skills/**/*.wav
+!/.claude/skills/**/*.mp3
 
 .venv/
 node_modules/

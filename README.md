@@ -50,14 +50,13 @@
 | `.claude/skills/montazh-reels` | рилс из видео с речью |
 | `.claude/skills/titry-reels` | титры и каталог из 20 стилей |
 | `.claude/skills/ritm-spidramp` | монтаж под музыку и спидрамп |
+| остальные папки в `.claude/skills` | 28 скиллов HyperFrames для моушн-графики |
 | `.claude/settings.json` | запрет Claude менять исходники и удалять файлы |
 
 ## Моушн-графика: HyperFrames
 
-Для сложной анимации (кинетический текст, графики, логотипы) используется HyperFrames. Для рендера нужен [Google Chrome](https://www.google.com/chrome/). Скиллы HyperFrames ставятся с сайта разработчика отдельной командой:
+Для сложной анимации (кинетический текст, графики, карты, логотипы) используется HyperFrames. Его ставит `ustanovka.ps1`, для рендера нужен [Google Chrome](https://www.google.com/chrome/).
 
-```powershell
-npx hyperframes skills
-```
+В `.claude/skills` лежат 28 скиллов [HyperFrames](https://github.com/heygen-com/hyperframes) (HeyGen, лицензия Apache 2.0, текст в `.claude/skills/HYPERFRAMES-LICENSE.txt`), скопированы без изменений. Главные: `hyperframes`, `motion-graphics`, `hyperframes-animation`, `music-to-video`, `embedded-captions`.
 
-Чужие скиллы перед использованием проверяйте через [SkillSpector](https://github.com/NVIDIA/SkillSpector).
+Скиллы проверены [SkillSpector](https://github.com/NVIDIA/SkillSpector) без LLM: 20 из 28 получили «DO NOT INSTALL». Среди открытых серьёзных находок вредного кода нет, но часть файлов сканер прочитал не полностью. Скилл `media-use` ищет ключи в файле `.env` и может отправлять текст и звук в платные сервисы (HeyGen, OpenAI, ElevenLabs и другие).
