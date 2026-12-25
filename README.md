@@ -13,7 +13,7 @@
 
 ## Установка (Windows)
 
-1. Установите [Claude](https://claude.ai/download), [Python 3.12](https://www.python.org/downloads/) и FFmpeg (`winget install Gyan.FFmpeg`).
+1. Установите [Claude](https://claude.ai/download).
 2. Скачайте репозиторий: **Code → Download ZIP**, распакуйте.
 3. В папке репозитория выполните в PowerShell:
 
@@ -21,10 +21,18 @@
    powershell -ExecutionPolicy Bypass -File .\ustanovka.ps1
    ```
 
-4. Скачайте с Google Fonts шрифты [Montserrat](https://fonts.google.com/specimen/Montserrat) и [Dela Gothic One](https://fonts.google.com/specimen/Dela+Gothic+One). Файлы `Montserrat-ExtraBold.ttf` и `DelaGothicOne-Regular.ttf` положите в `fonts`.
-5. Откройте папку репозитория в Claude на вкладке **Code**. Правила и скиллы подключатся сами.
+4. Откройте папку репозитория в Claude на вкладке **Code**. Правила и скиллы подключатся сами.
 
-При первой расшифровке скачается модель распознавания речи medium, около 1,5 ГБ.
+Установка сама скачает с официальных источников то, чего нет на компьютере:
+
+| Что | Откуда |
+|---|---|
+| Python 3.12, FFmpeg, Node.js | winget |
+| Пакеты Python из `requirements.txt` | PyPI, в папку `.venv` |
+| Модель распознавания речи medium, 1,5 ГБ | Hugging Face |
+| HyperFrames 0.8.174 | npm, в папку `node_modules` |
+
+В самом репозитории их нет: GitHub не принимает файлы больше 100 МБ. Шрифты Montserrat ExtraBold и Dela Gothic One уже лежат в `fonts` (лицензия OFL).
 
 ## Как пользоваться
 
@@ -44,13 +52,9 @@
 | `.claude/skills/ritm-spidramp` | монтаж под музыку и спидрамп |
 | `.claude/settings.json` | запрет Claude менять исходники и удалять файлы |
 
-## Дополнительно: HyperFrames
+## Моушн-графика: HyperFrames
 
-Для сложной анимации (кинетический текст, графики, логотипы) поставьте [Node.js](https://nodejs.org) и HyperFrames. Его скиллы в репозиторий не входят, они ставятся с сайта разработчика:
-
-```powershell
-npm install hyperframes
-```
+Для сложной анимации (кинетический текст, графики, логотипы) используется HyperFrames. Для рендера нужен [Google Chrome](https://www.google.com/chrome/). Скиллы HyperFrames ставятся с сайта разработчика отдельной командой:
 
 ```powershell
 npx hyperframes skills

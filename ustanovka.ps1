@@ -1,23 +1,47 @@
-﻿# Проверяет программы и ставит пакеты Python в папку .venv внутри репозитория.
+﻿# Ставит всё для монтажа: Python, FFmpeg, Node.js, пакеты, модель распознавания речи, HyperFrames.
+# Повторный запуск безопасен: то, что уже есть, не переустанавливается.
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
-$need = @{ python = 'Python.Python.3.12'; ffmpeg = 'Gyan.FFmpeg' }
-$missing = $need.Keys | Where-Object { -not (Get-Command $_ -ErrorAction SilentlyContinue) }
-if ($missing) {
-    Write-Host 'Не хватает программ. Установите их и откройте новое окно PowerShell:'
-    foreach ($m in $missing) { Write-Host "  winget install $($need[$m])" }
-    exit 1
+function Update-SessionPath {
+    $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+}
+function Test-Tool($name) {
+    # python из WindowsApps - заглушка магазина, а не Python
+    $c = Get-Command $name -ErrorAction SilentlyContinue
+    return [bool]($c -and $c.Source -notlike '*\WindowsApps\python*')
+}
+function Assert-Ok($what) {
+    if ($LASTEXITCODE) { Write-Host "Ошибка: $what (код $LASTEXITCODE)"; exit 1 }
 }
 
-if (-not (Test-Path '.venv')) { python -m venv .venv }
-& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-if ($LASTEXITCODE) { exit $LASTEXITCODE }
-
-$dirs = @("$PSScriptRoot\fonts", "$env:LOCALAPPDATA\Microsoft\Windows\Fonts", "$env:WINDIR\Fonts")
-foreach ($f in 'Montserrat-ExtraBold.ttf', 'DelaGothicOne-Regular.ttf') {
-    if (-not ($dirs | Where-Object { Test-Path "$_\$f" })) {
-        Write-Host "Нет шрифта ${f}: скачайте с fonts.google.com и положите в папку fonts"
+$programs = [ordered]@{ python = 'Python.Python.3.12'; ffmpeg = 'Gyan.FFmpeg'; node = 'OpenJS.NodeJS.LTS' }
+foreach ($name in $programs.Keys) {
+    if (Test-Tool $name) { Write-Host "$name уже есть"; continue }
+    if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+        Write-Host "Нет winget. Обновите «Установщик приложений» в Microsoft Store или поставьте $name вручную."
+        exit 1
     }
+    Write-Host "Ставлю $name. Если winget спросит о лицензии, прочитайте и ответьте."
+    winget install --exact --id $programs[$name] --source winget
+    Update-SessionPath
+    if (-not (Test-Tool $name)) { Write-Host "$name пока не виден. Откройте новое окно PowerShell и запустите установку ещё раз."; exit 1 }
+}
+
+Write-Host 'Пакеты Python'
+if (-not (Test-Path '.venv')) { python -m venv .venv; Assert-Ok 'создание .venv' }
+& .\.venv\Scripts\python.exe -m pip install --disable-pip-version-check -q -r requirements.txt
+Assert-Ok 'пакеты Python'
+
+Write-Host 'Модель распознавания речи medium (1,5 ГБ, скачивается один раз)'
+& .\.venv\Scripts\python.exe -c "from faster_whisper import download_model; download_model('medium')"
+Assert-Ok 'модель распознавания речи'
+
+Write-Host 'HyperFrames'
+npm.cmd ci --no-audit --no-fund
+Assert-Ok 'HyperFrames'
+
+if (-not (Test-Path "$env:ProgramFiles\Google\Chrome\Application\chrome.exe")) {
+    Write-Host 'Для рендера HyperFrames нужен Google Chrome: https://www.google.com/chrome/'
 }
 Write-Host 'Готово.'
