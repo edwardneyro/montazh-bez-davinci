@@ -1,0 +1,18 @@
+# Медиа и личное не публикуем
+/Исходники/*
+/Музыка/*
+/SFX/*
+/Готовое/*
+/fonts/*
+!.gitkeep
+/_временное/
+*.mp4
+*.mov
+*.wav
+*.mp3
+
+.venv/
+node_modules/
+__pycache__/
+.env
+.claude/settings.local.json
